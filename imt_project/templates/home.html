@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block athlete_text %}
+   Ласкаво просимо, чемпіоне! 💪 Це твій старт до здорового життя.
+{% endblock %}
+
+{% block content %}
+<head>
+  <meta charset="UTF-8" />
+  <title>Головна сторінка</title>
+  <style>
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #0d2b2e, #0a3d3f);
+      color: #fff;
+      border-radius: 40px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      border-radius: 40px;
+      border-radius: 40px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #b0d6d2;
+      border-radius: 40px;
+    }
+    .hero a {
+      padding: 12px 28px;
+      background: #00c896;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .hero a:hover {
+      background: #009e76;
+    }
+
+    .section {
+      padding: 60px 20px;
+      text-align: center;
+      color: #ddd;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #00c896;
+    }
+    .section p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .feature {
+      background: #102a2c;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+    .feature:hover {
+      transform: translateY(-5px);
+    }
+    .feature h3 {
+      margin-bottom: 10px;
+      color: #00c896;
+    }
+    .feature p {
+      font-size: 0.95rem;
+      color: #bbb;
+    }
+
+    .telegram-section {
+      text-align: center;
+      margin: 60px auto;
+      max-width: 900px;
+    }
+    .telegram-section img {
+      width: 100%;
+      max-height: 350px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      margin-top: 20px;
+    }
+    .telegram-section p {
+      font-size: 1.1rem;
+      color: #ccc;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #0a3d3f, #0d2b2e);
+      border-radius: 40px;
+    }
+    .cta h2 {
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .cta a {
+      padding: 14px 34px;
+      background: #00c896;
+      color: white;
+      border-radius: 40px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+    .cta a:hover {
+      background: #009e76;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Герой-блок -->
+  <section class="hero">
+    <h1>Вітаємо на сайті калькулятора ІМТ!</h1>
+    <p>Обчислюй свій індекс маси тіла, отримуй поради та тренуйся разом з нами.</p>
+    <a href="{{ url_for('register') }}"> Почати зараз</a>
+  </section>
+
+  <!-- Про сайт -->
+  <section class="section">
+    <h2>Що це за сайт?</h2>
+    <p>Це твій персональний кабінет здоров’я! Ми допоможемо обчислити ІМТ, стежити за змінами,
+    підібрати тренування та зберегти прогрес.</p>
+  </section>
+
+  <!-- Фічі -->
+  <section class="section">
+    <h2>Можливості сайту</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>⚖️ Калькулятор ІМТ</h3>
+        <p>Швидко та зручно дізнайся свій індекс маси тіла.</p>
+      </div>
+      <div class="feature">
+        <h3>📊 Відстеження прогресу</h3>
+        <p>Зберігай свої результати та спостерігай динаміку змін.</p>
+      </div>
+      <div class="feature">
+        <h3>💪 Тренувальні програми</h3>
+        <p>Отримуй відео-тренування, підібрані під твій ІМТ.</p>
+      </div>
+      <div class="feature">
+        <h3>🔥 Мотивація щодня</h3>
+        <p>Нагадування, поради, мотиваційні цитати та підтримка.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Телеграм секція -->
+  <section class="telegram-section">
+    <h2>📲 Наш Telegram-Бот</h2>
+    <p>Приєднуйся до нашого Telegram-боту! Там ти зможеш відслідковувати свій ІМТ,
+    отримувати додаткові поради, а також розвиватися разом з нашою спільнотою.</p>
+    <img src="{{ url_for('static', filename='e0a13b73-e9e4-4352-8708-6e88f4224edd.png') }}" alt="Telegram канал">
+  </section>
+
+  <!-- Заклик до дії -->
+  <section class="cta">
+    <h2>Готовий змінити своє життя?</h2>
+    <a href="{{ url_for('register') }}">Зареєструватися</a>
+  </section>
+</body>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block athlete_text %}
+ℹ️ Інформація про підписку
+{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 800px; color:#e0e0e0;">
+
+  <h2 style="text-align:center; color:#00ff88; margin-bottom: 25px;">
+    Що дає платна підписка?
+  </h2>
+
+  <div class="card shadow-lg p-4" style="background:#102a2c; border-radius:15px;">
+    <ul style="font-size:18px; line-height:1.7; color:#b0d6d2;">
+      <li>⚡ Доступ до розширених тренувальних програм</li>
+      <li>📊 Повна статистика прогресу з графіками</li>
+      <li>🎥 Додаткові відео-уроки та поради від тренерів</li>
+      <li>🔥 Щоденні нагадування та персоналізовані завдання</li>
+      <li>💬 Приватний чат у Telegram для учасників</li>
+    </ul>
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="{{ url_for('profile') }}" class="btn btn-success btn-lg">
+      ← Повернутися до профілю
+    </a>
+  </div>
+
+</div>
+{% endblock %}

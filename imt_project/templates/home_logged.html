@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block athlete_text %}
+Привіт, герой! Тут ти керуєш своїм прогресом і рухаєшся до здоров’я щодня. Залишайся мотивованим і не здавайся! 💪
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1 class="welcome">Привіт, {{ username }}! 👋</h1>
+    <p class="subtitle">Твій кабінет здоров’я — всі інструменти в одному місці</p>
+
+    <!-- Слайдер -->
+    <div class="slider">
+        <div class="slides">
+            <div class="slide active" style="background-image: url('{{ url_for('static', filename='slider1.jpg') }}');">
+                <div class="overlay">
+                    <h2>Розрахуй свій ІМТ 📏</h2>
+                    <p>Дізнайся, чи твоя вага у нормі</p>
+                    <a href="{{ url_for('bmi_calc') }}" class="btn-action">Перейти</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('{{ url_for('static', filename='slider2.jpg') }}');">
+                <div class="overlay">
+                    <h2>Переглянь прогрес 📊</h2>
+                    <p>Зберігай та аналізуй історію вимірювань</p>
+                    <a href="{{ url_for('bmi_history') }}" class="btn-action">Відкрити</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('{{ url_for('static', filename='slider3.jpg') }}');">
+                <div class="overlay">
+                    <h2>Відео тренування 🎥</h2>
+                    <p>Отримай вправи саме під твій ІМТ</p>
+                    <a href="{{ url_for('all_workouts') }}" class="btn-action">Дивитись</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопки навігації -->
+        <button class="nav prev">❮</button>
+        <button class="nav next">❯</button>
+    </div>
+
+    <!-- Блоки навігації -->
+    <div class="cards">
+        <div class="card-item">
+            <div class="icon">📏</div>
+            <h5>Розрахунок ІМТ</h5>
+            <p>Швидкий калькулятор для контролю ваги</p>
+            <a href="{{ url_for('bmi_calc') }}" class="btn-link">Перейти</a>
+        </div>
+
+        <div class="card-item">
+            <div class="icon">📊</div>
+            <h5>Історія вимірювань</h5>
+            <p>Переглянь всі свої записи та прогрес</p>
+            <a href="{{ url_for('bmi_history') }}" class="btn-link">Відкрити</a>
+        </div>
+
+        <div class="card-item">
+            <div class="icon">🎥</div>
+            <h5>Відео тренування</h5>
+            <p>Підбірка вправ спеціально для тебе</p>
+            <a href="{{ url_for('all_workouts') }}" class="btn-link">Дивитись</a>
+        </div>
+
+        <div class="card-item">
+            <div class="icon">🧾</div>
+            <h5>Поради</h5>
+            <p>Рекомендації для кращого здоров’я</p>
+            <a href="{{ url_for('tips') }}" class="btn-link">Читати</a>
+        </div>
+        <div class="card-item">
+            <i class="bi bi-telegram"></i></a>
+            <h5>Telegram</h5>
+            <p>В телеграм боті працюй одразу з телефону!</p>
+            <a href="https://t.me/BMI_Health_Recommender_bot" class="btn-link">Перейти</a>
+        </div>
+        <div class="card-item">
+             <i class="bi bi-person"></i>
+            <h5>Особистий Кабінет</h5>
+            <p>Переглядай все у себе в профілі!</p>
+            <a href="{{ url_for('profile') }}" class="btn-link">Перейти</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== Слайдер ===== */
+    .slider {
+        position: relative;
+        width: 100%;
+        height: 70vh;
+        overflow: hidden;
+        border-radius: 12px;
+        margin-bottom: 60px;
+    }
+    .slides {
+        display: flex;
+        transition: transform 0.6s ease;
+        width: 100%;
+        height: 100%;
+    }
+    .slide {
+        min-width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+    }
+    .overlay {
+        position: absolute;
+        bottom: 20%;
+        left: 8%;
+        color: #fff;
+        text-shadow: 0 3px 10px rgba(0,0,0,0.7);
+        max-width: 400px;
+    }
+    .overlay h2 {
+        font-size: 2.3rem;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+    .overlay p {
+        font-size: 1rem;
+        margin-bottom: 20px;
+        opacity: 0.9;
+    }
+    .btn-action {
+        background: #00ff88;
+        padding: 12px 24px;
+        border-radius: 8px;
+        color: #000;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    }
+    .btn-action:hover {
+        background: #00cc66;
+    }
+
+    /* Кнопки навігації */
+    .nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0,0,0,0.4);
+        border: none;
+        color: #fff;
+        font-size: 2rem;
+        padding: 8px 14px;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: background 0.3s;
+    }
+    .nav:hover { background: rgba(0,0,0,0.8); }
+    .prev { left: 20px; }
+    .next { right: 20px; }
+
+    /* ===== Карточки ===== */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+    .card-item {
+        background: #111827;
+        border-radius: 12px;
+        padding: 25px;
+        text-align: center;
+        color: #fff;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+     .card-item2 {
+        background: #111827;
+        border-radius: 12px;
+        padding: 25px;
+        text-align: center;
+        color: #fff;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    .card-item .icon {
+        font-size: 2.2rem;
+        margin-bottom: 12px;
+    }
+    .card-item h5 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+    .card-item p {
+        font-size: 0.95rem;
+        opacity: 0.8;
+        margin-bottom: 18px;
+    }
+    .btn-link {
+        display: inline-block;
+        padding: 8px 18px;
+        border: 1px solid #00ff88;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        text-decoration: none;
+        color: #00ff88;
+        transition: all 0.3s ease;
+    }
+    .btn-link:hover {
+        background: #00ff88;
+        color: #111827;
+    }
+</style>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    const next = document.querySelector('.next');
+    const prev = document.querySelector('.prev');
+    let index = 0;
+
+    function showSlide(i) {
+        slides.forEach((s, idx) => {
+            s.style.display = (idx === i) ? 'block' : 'none';
+        });
+    }
+
+    next.addEventListener('click', () => {
+        index = (index + 1) % slides.length;
+        showSlide(index);
+    });
+
+    prev.addEventListener('click', () => {
+        index = (index - 1 + slides.length) % slides.length;
+        showSlide(index);
+    });
+
+    showSlide(index);
+</script>
+{% endblock %}

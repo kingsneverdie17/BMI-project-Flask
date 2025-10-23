@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block athlete_text %}
+  Ось твоя історія успіху — кожне вимірювання — це твій прогрес. Поглянь, як далеко ти вже пройшов!
+{% endblock %}
+
+{% block content %}
+<style>
+    /* Контейнер */
+    .bmi-history-container {
+        background: linear-gradient(135deg, #003b46, #046380);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        color: #fff;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Заголовок */
+    .bmi-history-container h2 {
+        font-weight: bold;
+        color: #a7ffeb;
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px rgba(167, 255, 235, 0.6);
+    }
+
+    /* Таблиця */
+    .bmi-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 15px;
+    }
+
+    .bmi-table thead {
+        background: rgba(0, 150, 136, 0.8);
+        color: #fff;
+    }
+
+    .bmi-table th, .bmi-table td {
+        padding: 14px;
+        text-align: center;
+    }
+
+    /* Чередування рядків */
+    .bmi-table tbody tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Ефект наведення */
+    .bmi-table tbody tr {
+        transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .bmi-table tbody tr:hover {
+        transform: scale(1.02);
+        background: rgba(0, 150, 136, 0.2);
+    }
+
+    /* Анімація появи */
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="bmi-history-container">
+        <h2>📊 Історія ІМТ</h2>
+
+        {% if records %}
+            <table class="bmi-table">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Вага (кг)</th>
+                        <th>Зріст (см)</th>
+                        <th>ІМТ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                        <tr>
+                            <td>{{ record.date.strftime('%d.%m.%Y %H:%M') }}</td>
+                            <td>{{ record.weight }}</td>
+                            <td>{{ record.height }}</td>
+                            <td>{{ record.result }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>У вас ще немає збережених результатів.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

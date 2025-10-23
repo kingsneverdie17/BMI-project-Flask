@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block athlete_text %}
+Тут твій профіль, який ти також можеш моніторити в нашому телеграм боті! 💪
+{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 40px auto; color: #e0e0e0; font-family: 'Segoe UI', sans-serif;">
+
+    <!-- Заголовок -->
+    <h2 style="text-align: center; font-size: 28px; font-weight: 700; margin-bottom: 25px; color: #00ff88;">
+        👤 Мій профіль
+    </h2>
+
+    <!-- Дані -->
+    <div style="margin-bottom: 20px; font-size: 18px;">
+        <p><i class="bi bi-envelope-fill" style="color:#00ff88;"></i> <strong>Email:</strong> {{ email }}</p>
+        <h3>Мої плейлісти:</h3>
+
+{% if current_user.playlists %}
+  <div class="playlist-grid">
+    {% for pl in current_user.playlists %}
+      {% set video_id = pl.link.split("v=")[1].split("&")[0] if "v=" in pl.link else "" %}
+      <div class="playlist-card">
+        <a href="{{ pl.link }}" target="_blank">
+          <img src="https://img.youtube.com/vi/{{ video_id }}/0.jpg" alt="Прев’ю">
+        </a>
+        <form action="{{ url_for('delete_playlist', playlist_id=pl.id) }}" method="post">
+          <button type="submit" class="delete-btn">❌</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Ви ще не зберегли жодного плейліста.</p>
+{% endif %}
+<hr style="margin: 50px 0; border: 1px solid #1a1a1a;">
+
+<h3 style="text-align:center; margin-bottom: 25px;">Вибрати новий план підписки   <a href="{{ url_for('subscription_info') }}" ">
+    ℹ️
+  </a></h3>
+        <div style="text-align:center; margin-top:20px;">
+
+</div>
+
+<div class="plans-grid">
+  <div class="plan-card" style="background-image: url('/static/plan1.jpg');">
+    <div class="plan-overlay">
+      <h4>1 МІСЯЦЬ</h4>
+      <p class="price">640 грн</p>
+      <a href="https://send.monobank.ua/jar/8wEeNpZ9wV" class="plan-btn">Продовжити</a>
+    </div>
+  </div>
+
+  <div class="plan-card" style="background-image: url('/static/plan2.jpg');">
+    <div class="plan-overlay">
+      <h4>3 МІСЯЦЯ -15%</h4>
+      <p class="price">1632 грн</p>
+      <a href="https://send.monobank.ua/jar/8wEeNpZ9wV" class="plan-btn">Продовжити</a>
+    </div>
+  </div>
+
+  <div class="plan-card" style="background-image: url('/static/plan3.jpg');">
+    <div class="plan-overlay">
+      <h4>6 МІСЯЦІВ -35%</h4>
+      <p class="price">2496 грн</p>
+      <a href="https://send.monobank.ua/jar/8wEeNpZ9wV" class="plan-btn">Продовжити</a>
+    </div>
+  </div>
+
+  <div class="plan-card" style="background-image: url('/static/plan4.jpg');">
+    <div class="plan-overlay">
+      <h4>12 МІСЯЦІВ -50%</h4>
+      <p class="price">3840 грн</p>
+      <a href="https://send.monobank.ua/jar/8wEeNpZ9wV" class="plan-btn">Продовжити</a>
+    </div>
+  </div>
+</div>
+
+    </div>
+
+
+    <div style="text-align: center; margin-top: 40px; font-size: 15px; color:#aaa;">
+        <p>🔥 Продовжуй тренуватися, твій прогрес тільки починається!</p>
+
+    </div>
+</div>
+{% endblock %}

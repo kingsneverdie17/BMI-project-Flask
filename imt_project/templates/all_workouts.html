@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block athlete_text %}
+  Час активності! Відео-тренування допоможуть тобі тримати форму і залишатися мотивованим. Обирай та рухайся вперед!
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">🎥 Всі відео для тренувань</h2>
+
+    {% if suggested_playlist %}
+        <div class="mb-5">
+            <h4 class="mb-3">Рекомендовано для вас 💪</h4>
+            <div class="ratio ratio-16x9 rounded shadow">
+                <iframe src="{{ suggested_playlist|replace('watch?v=', 'embed/') }}"
+                        title="Рекомендоване тренування"
+                        allowfullscreen></iframe>
+            </div>
+        </div>
+    {% else %}
+        <p class="text-muted">Спочатку розрахуйте ІМТ, щоб отримати персональні поради.</p>
+    {% endif %}
+
+    <hr class="my-5">
+
+    <h4 class="mb-4">🌟 Інші корисні тренування</h4>
+    <div class="row g-4">
+        {% for video in other_playlists %}
+            <div class="col-md-4 col-sm-6">
+                <a href="{{ video.url }}" target="_blank" class="text-decoration-none text-light">
+                    <div class="card bg-dark border-0 shadow-sm h-100 hover-card">
+                        <img src="https://img.youtube.com/vi/{{ video.url.split('v=')[-1] }}/hqdefault.jpg"
+                             class="card-img-top rounded-top" alt="{{ video.title }}">
+                        <div class="card-body">
+                            <h6 class="card-title">{{ video.title }}</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.hover-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+.card-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+</style>
+{% endblock %}
